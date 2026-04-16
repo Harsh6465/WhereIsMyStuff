@@ -1,0 +1,274 @@
+.campus-gallery-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Campus Cards */
+.campus-card {
+  position: absolute;
+  width: 200px;
+  height: 260px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Scattered positioning */
+  &:nth-child(1) {
+    top: -5%;
+    left: 10%;
+  }
+  
+  &:nth-child(2) {
+    top: 20%;
+    left: 65%;
+  }
+  
+  &:nth-child(3) {
+    top: 55%;
+    left: 5%;
+  }
+  
+  &:nth-child(4) {
+    top: 50%;
+    left: 70%;
+  }
+}
+
+/* Glass Card Effect */
+.glass-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  
+  /* Glassmorphism */
+  background: rgba(45, 30, 65, 0.15);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  
+  /* Glowing Border */
+  border: 2px solid rgba(157, 78, 221, 0.5);
+  box-shadow: 
+    0 0 30px rgba(157, 78, 221, 0.3),
+    inset 0 0 20px rgba(228, 193, 249, 0.2),
+    0 0 20px rgba(157, 78, 221, 0.2);
+  
+  /* Smooth transitions */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Effects */
+.campus-card.hovered .glass-card {
+  background: rgba(45, 30, 65, 0.25);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  
+  border-color: rgba(244, 114, 182, 0.7);
+  box-shadow: 
+    0 0 50px rgba(244, 114, 182, 0.5),
+    inset 0 0 30px rgba(228, 193, 249, 0.3),
+    0 0 30px rgba(157, 78, 221, 0.4);
+}
+
+/* SVG Building Container */
+.card-svg-container {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.building-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 15px rgba(157, 78, 221, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.campus-card.hovered .building-svg {
+  filter: drop-shadow(0 0 25px rgba(244, 114, 182, 0.6)) 
+          drop-shadow(0 0 10px rgba(157, 78, 221, 0.4));
+}
+
+/* Logo Overlay */
+.logo-overlay {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.campus-card.hovered .logo-overlay {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.logo-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 8px rgba(157, 78, 221, 0.4));
+}
+
+/* Text Overlay */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+  text-align: center;
+  z-index: 4;
+  
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.campus-card.hovered .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-overlay h3 {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.card-overlay p {
+  margin: 0;
+  font-size: 11px;
+  color: #e4c1f9;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle Floating Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.campus-card {
+  animation: float 3s ease-in-out infinite;
+  
+  &:nth-child(1) {
+    animation-delay: 0s;
+  }
+  
+  &:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 1s;
+  }
+  
+  &:nth-child(4) {
+    animation-delay: 1.5s;
+  }
+}
+
+/* Entrance Animation */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotateZ(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateZ(0deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .campus-card {
+    width: 160px;
+    height: 210px;
+    
+    &:nth-child(1) {
+      top: 0%;
+      left: 8%;
+    }
+    
+    &:nth-child(2) {
+      top: 15%;
+      left: 60%;
+    }
+    
+    &:nth-child(3) {
+      top: 50%;
+      left: 5%;
+    }
+    
+    &:nth-child(4) {
+      top: 45%;
+      left: 62%;
+    }
+  }
+  
+  .building-svg {
+    filter: drop-shadow(0 0 12px rgba(157, 78, 221, 0.25));
+  }
+}
+
+@media (max-width: 768px) {
+  .campus-card {
+    display: none;
+  }
+}
+
+/* Performance Optimizations */
+.campus-card,
+.glass-card,
+.card-svg-container {
+  will-change: transform, opacity;
+}
+
+/* Dark Theme Integration */
+@supports (backdrop-filter: blur(1px)) {
+  .glass-card {
+    background: rgba(20, 15, 35, 0.12);
+  }
+  
+  .campus-card.hovered .glass-card {
+    background: rgba(20, 15, 35, 0.2);
+  }
+}
+
+/* 3D Hover Effect */
+.campus-card {
+  perspective: 1000px;
+}
+
+.glass-card {
+  transform-style: preserve-3d;
+}
+
+.campus-card.hovered .glass-card {
+  transform: rotateX(10deg) rotateY(5deg);
+}

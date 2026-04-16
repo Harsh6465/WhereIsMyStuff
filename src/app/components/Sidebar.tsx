@@ -58,10 +58,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Sidebar Panel */}
       <aside 
         className={`
-          fixed top-0 left-0 h-full w-64 bg-black text-white z-50 flex flex-col
+          fixed top-0 left-0 h-full w-64 bg-black text-white flex flex-col
           transform transition-transform duration-300 ease-in-out
-          ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-          lg:translate-x-0 lg:relative lg:flex
+          ${isOpen ? 'translate-x-0 z-50 pointer-events-auto' : '-translate-x-full z-0 pointer-events-none'}
+          lg:translate-x-0 lg:relative lg:flex lg:z-auto lg:pointer-events-auto
         `}
       >
         {/* Logo */}

@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { LogIn } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Footer } from '../components/Footer';
 import { authService } from '../utils/auth';
+import './AuthPages.css';
 
 export function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [focused, setFocused] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,74 +30,118 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#240046] via-[#3c096c] to-[#5a189a] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl shadow-2xl p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#9d4edd] to-[#c77dff] flex items-center justify-center">
-              <LogIn className="text-white" size={32} />
-            </div>
-            <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Login to access your account</p>
-          </div>
+    <div className="auth-container">
+      {/* Animated Background Gradients */}
+      <div className="gradient-orb orb-1" />
+      <div className="gradient-orb orb-2" />
+      <div className="gradient-orb orb-3" />
 
-          {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
-              {error}
-            </div>
-          )}
+      <motion.div
+        className="auth-card"
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        {/* Lock Icon */}
+        <motion.div
+          className="auth-icon"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <svg viewBox="0 0 100 100" className="icon-svg">
+            <defs>
+              <linearGradient id="lockGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: '#9d4edd', stopOpacity: 1 }} />
+                <stop offset="100%" style={{ stopColor: '#c77dff', stopOpacity: 1 }} />
+              </linearGradient>
+            </defs>
+            <rect x="28" y="48" width="44" height="38" rx="4" fill="url(#lockGradient)" />
+            <path
+              d="M 35 48 V 34 A 15 15 0 0 1 65 34 V 48"
+              fill="none"
+              stroke="url(#lockGradient)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <circle cx="50" cy="67" r="3" fill="#fff" />
+          </svg>
+        </motion.div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="you@campus.edu"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="••••••••"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#9d4edd] to-[#c77dff] text-white font-semibold hover:shadow-lg hover:shadow-[#9d4edd]/50 transition-all transform hover:scale-[1.02]"
-            >
-              Login
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-gray-600">
-              Don't have an account?{' '}
-              <Link to="/signup" className="text-[#9d4edd] font-semibold hover:underline">
-                Sign Up
-              </Link>
-            </p>
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link to="/" className="text-gray-500 hover:text-gray-700 text-sm">
-              ← Back to Home
-            </Link>
-          </div>
+        {/* Header */}
+        <div className="auth-header">
+          <h1>Welcome Back</h1>
+          <p>Access your campus account</p>
         </div>
-      </div>
+
+        {/* Error Message */}
+        {error && (
+          <motion.div
+            className="error-message"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
+            {error}
+          </motion.div>
+        )}
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="auth-form">
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Email Address</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onFocus={() => setFocused('email')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'email' ? 'focused' : ''}`}
+              placeholder="you@campus.edu"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              onFocus={() => setFocused('password')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'password' ? 'focused' : ''}`}
+              placeholder="••••••••"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.button
+            type="submit"
+            className="auth-button"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span>Login</span>
+            <div className="button-glow" />
+          </motion.button>
+        </form>
+
+        {/* Footer Links */}
+        <div className="auth-footer">
+          <p>
+            Don't have an account?{' '}
+            <Link to="/signup" className="auth-link">Sign Up</Link>
+          </p>
+          <Link to="/" className="back-link">← Back to Home</Link>
+        </div>
+      </motion.div>
+      <Footer />
     </div>
   );
 }

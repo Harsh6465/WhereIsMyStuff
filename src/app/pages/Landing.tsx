@@ -3,6 +3,8 @@ import { Package, MessageSquare, Search, QrCode, Users, MapPin, ChevronDown, Arr
 import { Navbar } from '../components/Navbar';
 import { BorderGlow } from '../components/BorderGlow';
 import { BlurText } from '../components/BlurText';
+import { CampusGallery } from '../components/CampusGallery';
+import { Footer } from '../components/Footer';
 import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 
@@ -167,29 +169,9 @@ export function Landing() {
               </div>
             </div>
 
-            {/* Right - Animated Hero Visual */}
+            {/* Right - Animated Campus Gallery */}
             <div className="hidden lg:flex justify-center items-center relative h-96">
-              <div className="relative w-full h-full">
-                {/* Floating Cards */}
-                {[
-                  { delay: 0, x: 0, y: 0 },
-                  { delay: 2, x: 100, y: -50 },
-                  { delay: 4, x: -100, y: 50 },
-                ].map((card, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-40 h-48 rounded-lg backdrop-blur-md border border-[#9d4edd]/30 bg-[#9d4edd]/10 p-4 shadow-xl animate-float"
-                    style={{
-                      animationDelay: `${card.delay}s`,
-                      transform: `translate(${card.x}px, ${card.y}px)`,
-                    }}
-                  >
-                    <div className="w-full h-24 bg-gradient-to-br from-[#9d4edd] to-[#f472b6] rounded mb-2" />
-                    <div className="h-2 bg-gray-600 rounded mb-2" />
-                    <div className="h-2 bg-gray-700 rounded w-4/5" />
-                  </div>
-                ))}
-              </div>
+              <CampusGallery />
             </div>
           </div>
 
@@ -388,48 +370,7 @@ export function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="relative border-t border-[#9d4edd]/20 py-16 px-4">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#9d4edd] to-transparent opacity-50" />
-
-        <div className="container mx-auto max-w-6xl relative z-10">
-          <div className="grid md:grid-cols-3 gap-12 mb-8">
-            {[
-              {
-                title: 'About',
-                items: ['Platform', 'Community', 'Privacy Policy'],
-              },
-              {
-                title: 'Product',
-                items: ['Features', 'How It Works', 'Pricing'],
-              },
-              {
-                title: 'Connect',
-                items: ['Contact', 'Support', 'Feedback'],
-              },
-            ].map((section, i) => (
-              <div key={i}>
-                <h4 className="text-white font-bold mb-4">{section.title}</h4>
-                <ul className="space-y-2">
-                  {section.items.map((item, j) => (
-                    <li key={j}>
-                      <a
-                        href="#"
-                        className="text-gray-400 hover:text-[#e4c1f9] transition-colors"
-                      >
-                        {item}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="border-t border-[#9d4edd]/20 pt-8 text-center text-gray-500">
-            <p>&copy; 2026 WhereIsMyStuff. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

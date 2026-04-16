@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { UserPlus, Eye, EyeOff } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Eye, EyeOff } from 'lucide-react';
+import { Footer } from '../components/Footer';
 import { authService } from '../utils/auth';
+import './AuthPages.css';
 
 export function Signup() {
   const navigate = useNavigate();
@@ -9,6 +12,7 @@ export function Signup() {
   const [error, setError] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [focused, setFocused] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -43,118 +47,180 @@ export function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#240046] via-[#3c096c] to-[#5a189a] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl shadow-2xl p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#9d4edd] to-[#c77dff] flex items-center justify-center">
-              <UserPlus className="text-white" size={32} />
-            </div>
-            <h1 className="text-3xl font-bold mb-2">Create Account</h1>
-            <p className="text-gray-600">Join your campus Lost & Found community</p>
-          </div>
+    <div className="auth-container">
+      {/* Animated Background Gradients */}
+      <div className="gradient-orb orb-1" />
+      <div className="gradient-orb orb-2" />
+      <div className="gradient-orb orb-3" />
 
-          {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
-              {error}
-            </div>
-          )}
+      <motion.div
+        className="auth-card auth-card-signup"
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        {/* User Icon */}
+        <motion.div
+          className="auth-icon"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <svg viewBox="0 0 100 100" className="icon-svg">
+            <defs>
+              <linearGradient id="userGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: '#9d4edd', stopOpacity: 1 }} />
+                <stop offset="100%" style={{ stopColor: '#c77dff', stopOpacity: 1 }} />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="32" r="14" fill="url(#userGradient)" />
+            <path
+              d="M 25 65 Q 25 50 50 50 Q 75 50 75 65 L 75 75 Q 75 80 70 80 L 30 80 Q 25 80 25 75 Z"
+              fill="url(#userGradient)"
+            />
+          </svg>
+        </motion.div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="John Smith"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Campus Email</label>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="you@campus.edu"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-              <input
-                type="tel"
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="+1 (555) 000-0000"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
-              <div className="relative">
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  name="password"
-                  value={form.password}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                  placeholder="Min. 6 characters"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
-              <input
-                type="password"
-                name="confirm"
-                value={form.confirm}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9d4edd] focus:border-transparent"
-                placeholder="Repeat password"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#9d4edd] to-[#c77dff] text-white font-semibold hover:shadow-lg hover:shadow-[#9d4edd]/50 transition-all transform hover:scale-[1.02] disabled:opacity-60"
-            >
-              {loading ? 'Creating Account...' : 'Create Account'}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-gray-600">
-              Already have an account?{' '}
-              <Link to="/login" className="text-[#9d4edd] font-semibold hover:underline">
-                Login
-              </Link>
-            </p>
-          </div>
-
-          <div className="mt-4 text-center">
-            <Link to="/" className="text-gray-500 hover:text-gray-700 text-sm">
-              ← Back to Home
-            </Link>
-          </div>
+        {/* Header */}
+        <div className="auth-header">
+          <h1>Create Account</h1>
+          <p>Join your campus community</p>
         </div>
-      </div>
+
+        {/* Error Message */}
+        {error && (
+          <motion.div
+            className="error-message"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
+            {error}
+          </motion.div>
+        )}
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="auth-form auth-form-signup">
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Full Name</label>
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              onFocus={() => setFocused('name')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'name' ? 'focused' : ''}`}
+              placeholder="John Smith"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Campus Email</label>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              onFocus={() => setFocused('email')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'email' ? 'focused' : ''}`}
+              placeholder="you@campus.edu"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              value={form.phone}
+              onChange={handleChange}
+              onFocus={() => setFocused('phone')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'phone' ? 'focused' : ''}`}
+              placeholder="+1 (555) 000-0000"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Password</label>
+            <div className="password-wrapper">
+              <input
+                type={showPass ? 'text' : 'password'}
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                onFocus={() => setFocused('password')}
+                onBlur={() => setFocused(null)}
+                className={`form-input ${focused === 'password' ? 'focused' : ''}`}
+                placeholder="Min. 6 characters"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPass(!showPass)}
+                className="password-toggle"
+              >
+                {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.div
+            className="form-group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <label>Confirm Password</label>
+            <input
+              type="password"
+              name="confirm"
+              value={form.confirm}
+              onChange={handleChange}
+              onFocus={() => setFocused('confirm')}
+              onBlur={() => setFocused(null)}
+              className={`form-input ${focused === 'confirm' ? 'focused' : ''}`}
+              placeholder="Repeat password"
+            />
+            <div className="input-glow" />
+          </motion.div>
+
+          <motion.button
+            type="submit"
+            disabled={loading}
+            className="auth-button"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+            <div className="button-glow" />
+          </motion.button>
+        </form>
+
+        {/* Footer Links */}
+        <div className="auth-footer">
+          <p>
+            Already have an account?{' '}
+            <Link to="/login" className="auth-link">Login</Link>
+          </p>
+          <Link to="/" className="back-link">← Back to Home</Link>
+        </div>
+      </motion.div>
+      <Footer />
     </div>
   );
 }
